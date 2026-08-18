@@ -1,0 +1,180 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.it.pages.EmployeeOnboarding"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page showHeader="false">
+        <content>
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title
+                            text="{i18n>employeeOnboarding}"
+                            level="H3"
+                        />
+
+                        <ToolbarSpacer />
+
+                        <SearchField
+                            width="18rem"
+                            placeholder="{i18n>searchEmployee}"
+                            liveChange="onSearchEmployee"
+                        />
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            tooltip="{i18n>refresh}"
+                            press="onRefresh"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <content>
+                    <Table
+                        id="onboardingTable"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        sticky="ColumnHeaders,HeaderToolbar"
+                        items="{employeeModel>/employees}"
+                    >
+                        <columns>
+                            <Column width="6rem">
+                                <Text text="{i18n>tempEmpId}" />
+                            </Column>
+
+                            <Column width="12rem">
+                                <Text text="{i18n>employeeName}" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="{i18n>department}" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="{i18n>designation}" />
+                            </Column>
+                            <Column width="10rem">
+                                <Text text="{i18n>manager}" />
+                            </Column>
+
+                            <Column width="8rem">
+                                <Text text="{i18n>currentStage}" />
+                            </Column>
+
+                            <Column width="9rem">
+                                <Text text="{i18n>status}" />
+                            </Column>
+
+                            <Column width="10rem">
+                                <Text text="{i18n>remarks}" />
+                            </Column>
+
+                            <Column
+                                width="20rem"
+                                hAlign="Center"
+                            >
+                                <Text text="{i18n>actions}" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{employeeModel>requestId}" />
+
+                                    <ObjectIdentifier
+                                        title="{employeeModel>employeeName}"
+                                        text="{employeeModel>personalEmail}"
+                                    />
+
+                                    <Text text="{employeeModel>department}" />
+
+                                    <Text text="{employeeModel>designation}" />
+                                    <Text text="{employeeModel>managerName}" />
+
+                                    <ObjectStatus
+                                        text="{employeeModel>currentStage}"
+                                        state="Information"
+                                    />
+
+                                    <ObjectStatus
+                                        text="{employeeModel>status}"
+                                        state="{path:'employeeModel>status', formatter:'.formatter.statusState'}"
+                                    />
+
+                                    <Text text="{employeeModel>remarks}" />
+
+                                    <HBox
+                                        justifyContent="Center"
+                                        alignItems="Center"
+                                        renderType="Bare"
+                                    >
+                                        <Button
+                                            icon="sap-icon://display"
+                                            type="Transparent"
+                                            tooltip="{i18n>view}"
+                                            press="onViewEmployee"
+                                        />
+
+                                        <!-- <Button
+                                            icon="sap-icon://accept"
+                                            type="Accept"
+                                            tooltip="{i18n>approve}"
+                                            press="onApproveEmployee"
+                                            class="sapUiTinyMarginBegin"
+                                        /> -->
+                                        <Button
+                                            icon="sap-icon://accept"
+                                            type="Accept"
+                                            tooltip="{i18n>approve}"
+                                            enabled="{=
+                                                    ${employeeModel>status} === 'IT In Progress'
+                                                }"
+                                            press="onApproveEmployee"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+
+                                        <!-- <Button
+                                            icon="sap-icon://decline"
+                                            type="Reject"
+                                            tooltip="{i18n>reject}"
+                                            press="onRejectEmployee"
+                                            class="sapUiTinyMarginBegin"
+                                        /> -->
+
+                                        <Button
+                                            icon="sap-icon://decline"
+                                            type="Reject"
+                                            tooltip="{i18n>reject}"
+                                            enabled="{=
+                                                ${employeeModel>status} === 'IT In Progress'
+                                            }"
+                                            press="onRejectEmployee"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+
+                                        <Button
+                                            icon="sap-icon://laptop"
+                                            text="IT Setup"
+                                            type="Emphasized"
+                                            enabled="{= ${employeeModel>status} === 'IT Approved' ||
+                                            ${employeeModel>status} === 'Manager Rejected IT'
+                                            }"
+                                            press="onAssignAsset"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

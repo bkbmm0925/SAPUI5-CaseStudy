@@ -1,0 +1,88 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.auth.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        showHeader="true"
+        enableScrolling="false"
+    >
+        <customHeader>
+            <Bar>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://lightbulb"
+                        type="Transparent"
+                        tooltip="{i18n>toggleTheme}"
+                        press="onToggleTheme"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+
+        <FlexBox
+            width="100%"
+            height="100%"
+            justifyContent="Center"
+            alignItems="Center"
+        >
+            <Panel
+                width="400px"
+                class="sapUiResponsiveMargin sapUiContentPadding"
+            >
+                <VBox alignItems="Center">
+                    <Avatar
+                        displayShape="Circle"
+                        displaySize="XL"
+                        src="sap-icon://employee"
+                    />
+
+                    <Title
+                        text="{i18n>loginTitle}"
+                        class="sapUiMediumMarginTop"
+                    />
+
+                    <Text
+                        text="{i18n>appTitle}"
+                        class="sapUiTinyMarginBottom"
+                    />
+                </VBox>
+
+                <VBox class="sapUiMediumMarginTop">
+                    <Label
+                        text="{i18n>employeeId}"
+                        required="true"
+                    />
+
+                    <Input
+                        id="empId"
+                        value="{loginModel>/login/employeeId}"
+                        placeholder="{i18n>employeeId}"
+                    />
+
+                    <Label
+                        text="{i18n>password}"
+                        required="true"
+                        class="sapUiSmallMarginTop"
+                    />
+
+                    <Input
+                        id="password"
+                        type="Password"
+                        value="{loginModel>/login/password}"
+                        placeholder="{i18n>password}"
+                    />
+
+                    <Button
+                        text="{i18n>login}"
+                        type="Emphasized"
+                        width="100%"
+                        class="sapUiLargeMarginTop"
+                        press="onLogin"
+                    />
+                </VBox>
+            </Panel>
+        </FlexBox>
+    </Page>
+</mvc:View>

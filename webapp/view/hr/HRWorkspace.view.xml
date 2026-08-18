@@ -1,0 +1,143 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.hr.HRWorkspace"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="hrWorkspacePage"
+        showHeader="true"
+        enableScrolling="false"
+    >
+        <!-- ====================================================== -->
+        <!-- Workspace Header -->
+        <!-- ====================================================== -->
+
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <!-- <Button
+                        icon="sap-icon://menu2"
+                        type="Transparent"
+                        tooltip="{i18n>toggleMenu}"
+                        press="onToggleMaster"
+                    /> -->
+                    <Title
+                        text="{i18n>hrWorkspace}"
+                        level="H3"
+                    />
+                </contentLeft>
+
+                <contentRight>
+                    <!-- <Button
+                        icon="sap-icon://bell"
+                        type="Transparent"
+                        tooltip="{i18n>notifications}"
+                        press="onOpenNotifications"
+                    /> -->
+
+                    <Button
+                        icon="sap-icon://lightbulb"
+                        type="Transparent"
+                        tooltip="{i18n>toggleTheme}"
+                        press="onToggleTheme"
+                    />
+
+                    <Button
+                        icon="sap-icon://log"
+                        type="Transparent"
+                        tooltip="{i18n>logout}"
+                        press="onLogout"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <SplitApp
+                id="hrSplitApp"
+                initialMaster="hrMasterPage"
+                initialDetail="hrProfilePage"
+            >
+                <!-- ====================================================== -->
+                <!-- Master -->
+                <!-- ====================================================== -->
+
+                <masterPages>
+                    <Page
+                        id="hrMasterPage"
+                        showHeader="false"
+                    >
+                        <List
+                            id="hrMenuList"
+                            mode="SingleSelectMaster"
+                            itemPress="onMenuPress"
+                        >
+                            <items>
+                                <StandardListItem
+                                    title="{i18n>profile}"
+                                    icon="sap-icon://employee"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="hrProfilePage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+
+                                <StandardListItem
+                                    title="{i18n>createEmployee}"
+                                    icon="sap-icon://add-employee"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="hrCreateEmployeePage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+
+                                <StandardListItem
+                                    title="{i18n>progress}"
+                                    icon="sap-icon://activity-items"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="hrProgressPage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+                            </items>
+                        </List>
+                    </Page>
+                </masterPages>
+
+                <!-- ====================================================== -->
+                <!-- Detail -->
+                <!-- ====================================================== -->
+
+                <detailPages>
+                    <mvc:XMLView
+                        id="hrProfilePage"
+                        viewName="com.cs.employee.csnew.view.hr.pages.Profile"
+                    />
+
+                    <mvc:XMLView
+                        id="hrCreateEmployeePage"
+                        viewName="com.cs.employee.csnew.view.hr.pages.CreateEmployee"
+                    />
+
+                    <mvc:XMLView
+                        id="hrProgressPage"
+                        viewName="com.cs.employee.csnew.view.hr.pages.Progress"
+                    />
+                </detailPages>
+            </SplitApp>
+        </content>
+    </Page>
+</mvc:View>

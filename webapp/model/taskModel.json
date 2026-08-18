@@ -1,0 +1,23 @@
+{
+  "newTask": {
+    "taskId": "",
+    "projectName": "",
+    "taskName": "",
+    "description": "",
+    "priority": "",
+    "startDate": "",
+    "endDate": "",
+    "employeeId": "",
+    "employeeName": "",
+    "managerId": "",
+    "managerName": "",
+    "assignedBy": "",
+    "assignedOn": "",
+    "status": "Assigned",
+    "progress": 0,
+    "employeeRemark": "",
+    "managerRemark": ""
+  },
+  "tasks": [],
+  "selectedTask": {}
+}

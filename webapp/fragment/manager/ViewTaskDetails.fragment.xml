@@ -1,0 +1,185 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="viewTaskDetailsDialog"
+        title="{i18n>taskDetails}"
+        contentWidth="50rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- =============================================== -->
+                <!-- Task Information -->
+                <!-- =============================================== -->
+
+                <Panel
+                    headerText="{i18n>taskInformation}"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>taskId}" />
+                        <Text text="{taskModel>/selectedTask/taskId}" />
+
+                        <Label text="{i18n>projectName}" />
+                        <Text text="{taskModel>/selectedTask/projectName}" />
+
+                        <Label text="{i18n>taskName}" />
+                        <Text text="{taskModel>/selectedTask/taskName}" />
+
+                        <Label text="{i18n>priority}" />
+                        <ObjectStatus
+                            text="{taskModel>/selectedTask/priority}"
+                            state="{
+                                path:'taskModel>/selectedTask/priority',
+                                formatter:'.formatter.priorityState'
+                            }"
+                        />
+
+                        <Label text="{i18n>description}" />
+                        <Text
+                            text="{taskModel>/selectedTask/description}"
+                            wrapping="true"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- =============================================== -->
+                <!-- Employee Information -->
+                <!-- =============================================== -->
+
+                <Panel
+                    headerText="{i18n>employeeInformation}"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>employeeId}" />
+                        <Text text="{taskModel>/selectedTask/employeeId}" />
+
+                        <Label text="{i18n>employeeName}" />
+                        <Text text="{taskModel>/selectedTask/employeeName}" />
+
+                        <Label text="{i18n>managerName}" />
+                        <Text text="{taskModel>/selectedTask/managerName}" />
+
+                        <Label text="{i18n>assignedBy}" />
+                        <Text text="{taskModel>/selectedTask/assignedBy}" />
+
+                        <Label text="{i18n>assignedOn}" />
+                        <Text text="{taskModel>/selectedTask/assignedOn}" />
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- =============================================== -->
+                <!-- Task Schedule -->
+                <!-- =============================================== -->
+
+                <Panel
+                    headerText="{i18n>taskSchedule}"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>startDate}" />
+                        <Text
+                            text="{
+                                path:'taskModel>/selectedTask/startDate',
+                                formatter:'.formatter.formatDate'
+                            }"
+                        />
+
+                        <Label text="{i18n>endDate}" />
+                        <Text
+                            text="{
+                                path:'taskModel>/selectedTask/endDate',
+                                formatter:'.formatter.formatDate'
+                            }"
+                        />
+
+                        <Label text="{i18n>status}" />
+                        <ObjectStatus
+                            text="{taskModel>/selectedTask/status}"
+                            state="{
+                                path:'taskModel>/selectedTask/status',
+                                formatter:'.formatter.statusState'
+                            }"
+                        />
+
+                        <Label text="{i18n>progress}" />
+                        <ProgressIndicator
+                            percentValue="{taskModel>/selectedTask/progress}"
+                            displayValue="{taskModel>/selectedTask/progress}%"
+                            width="100%"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- =============================================== -->
+                <!-- Remarks -->
+                <!-- =============================================== -->
+
+                <Panel headerText="{i18n>remarks}">
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>employeeRemark}" />
+                        <Text
+                            text="{= ${taskModel>/selectedTask/employeeRemark} || '-'}"
+                            wrapping="true"
+                        />
+
+                        <Label text="{i18n>managerRemark}" />
+                        <Text
+                            text="{= ${taskModel>/selectedTask/managerRemark} || '-'}"
+                            wrapping="true"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="{i18n>close}"
+                icon="sap-icon://decline"
+                press="onCloseViewTaskDetails"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

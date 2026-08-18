@@ -1,0 +1,63 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="rejectEmployeeDialog"
+        title="{i18n>rejectEmployee}"
+        contentWidth="35rem"
+    >
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+            >
+                <Label text="{i18n>sendBackToITHR}" />
+
+                <Select
+                    id="rejectTarget"
+                    selectedKey="{employeeModel>/selectedEmployee/revalidateBy}"
+                    forceSelection="false"
+                >
+                    <items>
+                        <core:Item
+                            key="HR"
+                            text="HR"
+                        />
+
+                        <core:Item
+                            key="IT"
+                            text="IT"
+                        />
+                    </items>
+                </Select>
+
+                <Label text="{i18n>remark}" />
+
+                <TextArea
+                    id="rejectRemark"
+                    rows="4"
+                    value="{employeeModel>/selectedEmployee/rejectRemark}"
+                    placeholder="{i18n>enterRemark}"
+                />
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button
+                text="{i18n>reject}"
+                type="Negative"
+                press="onConfirmReject"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>close}"
+                icon="sap-icon://decline"
+                press="onCloseRejectDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

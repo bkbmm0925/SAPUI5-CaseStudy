@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="logoutDialog"
+        title="{i18n>logout}"
+        type="Message"
+        draggable="true">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <HBox
+                    alignItems="Center">
+
+                    <core:Icon
+                        src="sap-icon://log"
+                        size="2rem"
+                        class="sapUiSmallMarginEnd" />
+
+                    <Text
+                        text="{i18n>confirmLogout}" />
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+
+        <beginButton>
+
+            <Button
+                text="{i18n>logout}"
+                type="Negative"
+                press="confirmLogout" />
+
+        </beginButton>
+
+
+        <endButton>
+
+            <Button
+                text="{i18n>cancel}"
+                press="closeLogoutDialog" />
+
+        </endButton>
+
+
+    </Dialog>
+
+</core:FragmentDefinition>

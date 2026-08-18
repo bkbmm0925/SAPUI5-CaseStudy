@@ -1,0 +1,106 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.employee.pages.MyTasks"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page showHeader="false">
+        <content>
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title
+                            text="{i18n>myTasks}"
+                            level="H3"
+                        />
+
+                        <ToolbarSpacer />
+
+                        <SearchField
+                            width="18rem"
+                            placeholder="{i18n>searchTask}"
+                            liveChange="onSearchTask"
+                        />
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            tooltip="{i18n>refresh}"
+                            press="onRefresh"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <content>
+                    <Table
+                        id="employeeTaskTable"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        items="{taskModel>/tasks}"
+                    >
+                        <columns>
+                            <Column>
+                                <Text text="{i18n>projectName}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>taskName}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>priority}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>status}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>progress}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>actions}" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{taskModel>projectName}" />
+
+                                    <Text text="{taskModel>taskName}" />
+
+                                    <ObjectStatus text="{taskModel>priority}" />
+
+                                    <ObjectStatus
+                                        text="{taskModel>status}"
+                                        state="{
+                                        path:'taskModel>status',
+                                        formatter:'.formatter.statusState'
+                                    }"
+                                    />
+
+                                    <ProgressIndicator
+                                        percentValue="{taskModel>progress}"
+                                        displayValue="{taskModel>progress}%"
+                                    />
+
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        type="Transparent"
+                                        tooltip="{i18n>update}"
+                                        enabled="{= ${taskModel>status} !== 'Completed' }"
+                                        press="onUpdateTask"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

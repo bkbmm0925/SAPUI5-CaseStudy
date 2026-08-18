@@ -1,0 +1,55 @@
+{
+  "login": {
+    "employeeId": "",
+    "password": ""
+  },
+  "currentUser": {
+    "employeeId": "",
+    "employeeName": "",
+    "role": "",
+    "department": "",
+    "designation": "",
+    "companyEmail": "",
+    "managerId": "",
+    "managerName": "",
+    "initials": ""
+  },
+  "users": [
+    {
+      "employeeId": "HR001",
+      "password": "hr001",
+      "employeeName": "Abhispa Parija",
+      "role": "HR",
+      "department": "Human Resources",
+      "designation": "HR Executive",
+      "companyEmail": "abhispa.parija@maventic.com"
+    },
+    {
+      "employeeId": "IT001",
+      "password": "it001",
+      "employeeName": "Sudip Chatterjee",
+      "role": "IT",
+      "department": "Information Technology",
+      "designation": "IT Administrator",
+      "companyEmail": "sudip.chatterjee@maventic.com"
+    },
+    {
+      "employeeId": "MGR001",
+      "password": "mgr001",
+      "employeeName": "Chiranjib Biswas",
+      "role": "Manager",
+      "department": "SAP",
+      "designation": "Project Manager",
+      "companyEmail": "chiranjib.biswas@maventic.com"
+    },
+    {
+      "employeeId": "MGR002",
+      "password": "mgr002",
+      "employeeName": "Jibin Joy",
+      "role": "Manager",
+      "department": "SAP",
+      "designation": "Project Manager",
+      "companyEmail": "jibin.joy@maventic.com"
+    }
+  ]
+}

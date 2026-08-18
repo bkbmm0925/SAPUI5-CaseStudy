@@ -1,0 +1,131 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="taskReviewDialog"
+        title="{i18n>taskReview}"
+        contentWidth="40rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+            >
+                <Label text="{i18n>employeeId}" />
+                <Text text="{taskModel>/selectedTask/employeeId}" />
+
+                <Label text="{i18n>projectName}" />
+                <Text text="{taskModel>/selectedTask/projectName}" />
+
+                <Label text="{i18n>taskName}" />
+                <Text text="{taskModel>/selectedTask/taskName}" />
+
+                <Label text="{i18n>description}" />
+                <Text text="{taskModel>/selectedTask/description}" />
+
+                <Label text="{i18n>priority}" />
+                <!-- <ObjectStatus text="{taskModel>/selectedTask/priority}" />
+                 -->
+                <ObjectStatus
+                    text="{taskModel>/selectedTask/priority}"
+                    state="{
+                        path:'taskModel>/selectedTask/priority',
+                        formatter:'.formatter.priorityState'
+                 }"
+                />
+                
+                <Label text="{i18n>startDate}" />
+                <Text
+                    text="{
+                        path:'taskModel>/selectedTask/startDate',
+                        formatter:'.formatter.formatDate'
+                    }"
+                />
+
+                <Label text="{i18n>endDate}" />
+                <Text
+                    text="{
+                        path:'taskModel>/selectedTask/endDate',
+                        formatter:'.formatter.formatDate'
+                    }"
+                />
+
+                <Label text="{i18n>progress}" />
+                <ProgressIndicator
+                    percentValue="{taskModel>/selectedTask/progress}"
+                    displayValue="{taskModel>/selectedTask/progress}%"
+                />
+
+                <Label text="{i18n>employeeRemark}" />
+                <Text text="{taskModel>/selectedTask/employeeRemark}" />
+
+                <Label text="{i18n>managerRemark}" />
+                <TextArea
+                    rows="4"
+                    value="{taskModel>/selectedTask/managerRemark}"
+                    placeholder="{i18n>enterRemark}"
+                />
+
+                <Label text="{i18n>status}" />
+                <ObjectStatus
+                    text="{taskModel>/selectedTask/status}"
+                    state="{
+                        path:'taskModel>/selectedTask/status',
+                        formatter:'.formatter.statusState'
+                    }"
+                />
+            </f:SimpleForm>
+        </content>
+
+        <!-- <beginButton>
+            <Button
+                text="{i18n>close}"
+                icon="sap-icon://decline"
+                press="onCloseTaskReview"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>approve}"
+                type="Accept"
+                icon="sap-icon://accept"
+                press="onApproveTaskUpdate"
+            />
+        </endButton>
+
+        <buttons>
+            <Button
+                text="{i18n>reject}"
+                type="Reject"
+                icon="sap-icon://decline"
+                press="onRejectTaskUpdate"
+            />
+        </buttons> -->
+
+        <buttons>
+            <Button
+                text="{i18n>approve}"
+                type="Accept"
+                icon="sap-icon://accept"
+                press="onApproveTaskUpdate"
+            />
+
+            <Button
+                text="{i18n>reject}"
+                type="Reject"
+                icon="sap-icon://decline"
+                press="onRejectTaskUpdate"
+            />
+
+            <Button
+                text="{i18n>close}"
+                press="onCloseTaskReview"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

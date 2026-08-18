@@ -1,0 +1,187 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog
+        id="viewEmployeeDialog"
+        title="{i18n>employeeDetails}"
+        contentWidth="50rem"
+        draggable="true"
+        resizable="true">
+
+        <content>
+
+            <ScrollContainer
+                height="100%"
+                vertical="true"
+                horizontal="false">
+
+                <VBox class="sapUiMediumMargin">
+
+                    <!-- ================================================= -->
+                    <!-- Personal Information -->
+                    <!-- ================================================= -->
+
+                    <Panel
+                        headerText="{i18n>personalInformation}"
+                        class="sapUiSmallMarginBottom">
+
+                        <f:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4">
+
+                            <Label text="{i18n>employeeName}" />
+                            <Text text="{employeeModel>/selectedEmployee/employeeName}" />
+
+                            <Label text="{i18n>personalEmail}" />
+                            <Text text="{employeeModel>/selectedEmployee/personalEmail}" />
+
+                            <Label text="{i18n>phoneNumber}" />
+                            <Text text="{employeeModel>/selectedEmployee/phone}" />
+
+                            <Label text="{i18n>aadhaarNumber}" />
+                            <Text text="{employeeModel>/selectedEmployee/aadhaar}" />
+
+                            <Label text="{i18n>gender}" />
+                            <Text text="{employeeModel>/selectedEmployee/gender}" />
+
+                            <Label text="{i18n>dateOfBirth}" />
+                            <Text text="{employeeModel>/selectedEmployee/dob}" />
+
+                            <Label text="{i18n>state}" />
+                            <Text text="{employeeModel>/selectedEmployee/state}" />
+
+                            <Label text="{i18n>district}" />
+                            <Text text="{employeeModel>/selectedEmployee/district}" />
+
+                            <Label text="{i18n>address}" />
+                            <Text text="{employeeModel>/selectedEmployee/address}" />
+
+                        </f:SimpleForm>
+
+                    </Panel>
+
+                    <!-- ================================================= -->
+                    <!-- Job Information -->
+                    <!-- ================================================= -->
+
+                    <Panel
+                        headerText="{i18n>jobInformation}"
+                        class="sapUiSmallMarginBottom">
+
+                        <f:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4">
+
+                            <Label text="{i18n>reportingManager}" />
+                            <Text text="{employeeModel>/selectedEmployee/managerName}" />
+
+                            <Label text="{i18n>department}" />
+                            <Text text="{employeeModel>/selectedEmployee/department}" />
+
+                            <Label text="{i18n>designation}" />
+                            <Text text="{employeeModel>/selectedEmployee/designation}" />
+
+                            <Label text="{i18n>joiningDate}" />
+                            <Text
+                                text="{
+                                    path:'employeeModel>/selectedEmployee/joiningDate',
+                                    formatter:'.formatter.formatDate'
+                                }" />
+
+                            <Label text="{i18n>employmentType}" />
+                            <Text text="{employeeModel>/selectedEmployee/employmentType}" />
+
+                            <Label text="{i18n>workMode}" />
+                            <Text text="{employeeModel>/selectedEmployee/workMode}" />
+
+                        </f:SimpleForm>
+
+                    </Panel>
+
+                    <!-- ================================================= -->
+                    <!-- Workflow Information -->
+                    <!-- ================================================= -->
+
+                    <Panel headerText="Workflow Information">
+
+                        <f:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4">
+
+                            <Label text="Temporary ID" />
+                            <Text text="{employeeModel>/selectedEmployee/requestId}" />
+
+                            <Label text="{i18n>employeeId}" />
+                            <Text text="{employeeModel>/selectedEmployee/employeeId}" />
+
+                            <Label text="{i18n>currentStage}" />
+                            <ObjectStatus
+                                text="{employeeModel>/selectedEmployee/currentStage}"
+                                state="Information" />
+
+                            <Label text="{i18n>status}" />
+                            <ObjectStatus
+                                text="{employeeModel>/selectedEmployee/status}"
+                                state="{
+                                    path:'employeeModel>/selectedEmployee/status',
+                                    formatter:'.formatter.statusState'
+                                }" />
+
+                            <Label text="{i18n>progress}" />
+                            <ProgressIndicator
+                                percentValue="{employeeModel>/selectedEmployee/progress}"
+                                displayValue="{
+                                    path:'employeeModel>/selectedEmployee/progress',
+                                    formatter:'.formatter.progressText'
+                                }"
+                                state="{
+                                    path:'employeeModel>/selectedEmployee/progress',
+                                    formatter:'.formatter.progressState'
+                                }" />
+
+                            <Label text="{i18n>remarks}" />
+                            <Text text="{employeeModel>/selectedEmployee/remarks}" />
+
+                        </f:SimpleForm>
+
+                    </Panel>
+
+                </VBox>
+
+            </ScrollContainer>
+
+        </content>
+
+        <endButton>
+
+            <Button
+                text="{i18n>close}"
+                type="Emphasized"
+                icon="sap-icon://decline"
+                press="onCloseDialog"/>
+
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

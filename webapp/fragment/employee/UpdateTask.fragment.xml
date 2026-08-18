@@ -1,0 +1,128 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="updateTaskDialog"
+        title="{i18n>updateTask}"
+        contentWidth="35rem"
+        draggable="true"
+    >
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+            >
+                <Label text="{i18n>projectName}" />
+
+                <Text text="{taskModel>/selectedTask/projectName}" />
+
+                <Label text="{i18n>taskName}" />
+
+                <Text text="{taskModel>/selectedTask/taskName}" />
+
+                <Label text="{i18n>description}" />
+                <Text text="{taskModel>/selectedTask/description}" />
+
+                <Label text="{i18n>priority}" />
+                <ObjectStatus text="{taskModel>/selectedTask/priority}" />
+
+                <Label text="{i18n>startDate}" />
+                <Text text="{taskModel>/selectedTask/startDate}" />
+
+                <Label text="{i18n>endDate}" />
+                <Text text="{taskModel>/selectedTask/endDate}" />
+                <!-- <Label text="{i18n>status}" />
+
+                <Select selectedKey="{taskModel>/selectedTask/status}">
+                    <items>
+                        <core:Item
+                            key="Assigned"
+                            text="Assigned"
+                        />
+
+                        <core:Item
+                            key="In Progress"
+                            text="In Progress"
+                        />
+
+                        <core:Item
+                            key="Completed"
+                            text="Completed"
+                        />
+                    </items>
+                </Select> -->
+
+                <Label text="{i18n>status}" />
+
+                <ObjectStatus
+                    text="{taskModel>/selectedTask/status}"
+                    state="{
+                        path:'taskModel>/selectedTask/status',
+                        formatter:'.formatter.statusState'
+                    }"
+                />
+
+                <Label text="{i18n>progress}" />
+
+                <VBox>
+                    <Slider
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="{taskModel>/selectedTask/progress}"
+                        showAdvancedTooltip="true"
+                    />
+
+                    <Text
+                        text="{= ${taskModel>/selectedTask/progress} + '%' }"
+                    />
+                </VBox>
+
+                <Label text="{i18n>remark}" />
+
+                <TextArea
+                    rows="4"
+                    value="{taskModel>/selectedTask/employeeRemark}"
+                    placeholder="{i18n>enterRemark}"
+                />
+
+                <Label
+                    text="{i18n>managerRemark}"
+                    visible="{= !!${taskModel>/selectedTask/managerRemark} }"
+                />
+
+                <Text
+                    text="{taskModel>/selectedTask/managerRemark}"
+                    visible="{= !!${taskModel>/selectedTask/managerRemark} }"
+                />
+
+                <!-- <Label
+                    text="{i18n>lastUpdated}"
+                    visible="{= !!${taskModel>/selectedTask/lastUpdated} }"
+                />
+
+                <Text
+                    text="{taskModel>/selectedTask/lastUpdated}"
+                    visible="{= !!${taskModel>/selectedTask/lastUpdated} }"
+                /> -->
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button
+                text="{i18n>submit}"
+                type="Accept"
+                press="onSubmitTaskUpdate"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>cancel}"
+                press="onCloseUpdateTask"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

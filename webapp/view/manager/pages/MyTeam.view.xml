@@ -1,0 +1,203 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.manager.pages.MyTeam"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page showHeader="false">
+        <content>
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title
+                            text="{i18n>myTeam}"
+                            level="H3"
+                        />
+
+                        <ToolbarSpacer />
+
+                        <SearchField
+                            width="18rem"
+                            placeholder="{i18n>searchEmployee}"
+                            liveChange="onSearchTeam"
+                        />
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            tooltip="{i18n>refresh}"
+                            press="onRefresh"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <content>
+                    <!-- ============================= -->
+                    <!-- Employee Team List -->
+                    <!-- ============================= -->
+
+                    <Table
+                        id="teamTable"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        items="{employeeModel>/employees}"
+                    >
+                        <columns>
+                            <Column>
+                                <Text text="{i18n>employeeId}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>employeeName}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>department}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>designation}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>status}" />
+                            </Column>
+
+                            <Column hAlign="Center">
+                                <Text text="{i18n>tasksDetails}" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{employeeModel>employeeId}" />
+
+                                    <ObjectIdentifier
+                                        title="{employeeModel>employeeName}"
+                                        text="{employeeModel>companyEmail}"
+                                    />
+
+                                    <Text text="{employeeModel>department}" />
+
+                                    <Text text="{employeeModel>designation}" />
+
+                                    <ObjectStatus
+                                        text="{employeeModel>status}"
+                                        state="{path:'employeeModel>status',formatter:'.formatter.statusState'}"
+                                    />
+
+                                    <HBox
+                                        justifyContent="Center"
+                                        alignItems="Center"
+                                        renderType="Bare"
+                                    >
+                                        <Button
+                                            icon="sap-icon://display"
+                                            type="Transparent"
+                                            tooltip="{i18n>viewDetails}"
+                                            press="onViewEmployeeDetails"
+                                        />
+
+                                        <Button
+                                            text="{i18n>assignTask}"
+                                            icon="sap-icon://add-task"
+                                            type="Emphasized"
+                                            class="sapUiTinyMarginBegin"
+                                            press="onAssignTask"
+                                        />
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <!-- ============================= -->
+                    <!-- Assigned Task List -->
+                    <!-- ============================= -->
+
+                    <Panel
+                        headerText="{i18n>assignedTasks}"
+                        class="sapUiMediumMarginTop"
+                    >
+                        <content>
+                            <Table
+                                id="assignedTaskTable"
+                                growing="true"
+                                items="{taskModel>/tasks}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="{i18n>employeeId}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="{i18n>employeeName}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="{i18n>taskName}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="{i18n>priority}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="{i18n>status}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="{i18n>taskProgress}" />
+                                    </Column>
+
+                                    <Column hAlign="Center">
+                                        <Text text="{i18n>actions}" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{taskModel>employeeId}"
+                                            />
+                                            <Text
+                                                text="{taskModel>employeeName}"
+                                            />
+
+                                            <Text text="{taskModel>taskName}" />
+
+                                            <Text text="{taskModel>priority}" />
+
+                                            <ObjectStatus
+                                                text="{taskModel>status}"
+                                                state="{
+                                                    path:'taskModel>status',
+                                                    formatter:'.formatter.statusState'
+                                                }"
+                                            />
+
+                                            <ProgressIndicator
+                                                percentValue="{taskModel>progress}"
+                                                displayValue="{taskModel>progress}%"
+                                            />
+                                            <Button
+                                                icon="sap-icon://display"
+                                                type="Transparent"
+                                                tooltip="{i18n>viewDetails}"
+                                                press="onViewTaskDetails"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

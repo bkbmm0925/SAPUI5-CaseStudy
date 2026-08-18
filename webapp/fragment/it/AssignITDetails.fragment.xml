@@ -1,0 +1,147 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="assignITDialog"
+        title="{i18n>assignITDetails}"
+        contentWidth="45rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- =============================================== -->
+                <!-- Employee Information -->
+                <!-- =============================================== -->
+
+                <Title
+                    text="{i18n>employeeInformation}"
+                    titleStyle="H4"
+                />
+
+                <f:SimpleForm
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="12"
+                    emptySpanXL="0"
+                    emptySpanL="0"
+                    emptySpanM="0"
+                >
+                    <Label text="{i18n>employeeName}" />
+                    <Text
+                        text="{employeeModel>/selectedEmployee/employeeName}"
+                    />
+
+                    <Label text="{i18n>department}" />
+                    <Text text="{employeeModel>/selectedEmployee/department}" />
+
+                    <Label text="{i18n>designation}" />
+                    <Text
+                        text="{employeeModel>/selectedEmployee/designation}"
+                    />
+                </f:SimpleForm>
+
+                <!-- =============================================== -->
+                <!-- IT Setup -->
+                <!-- =============================================== -->
+
+                <Title
+                    text="{i18n>itSetup}"
+                    titleStyle="H4"
+                    class="sapUiMediumMarginTop"
+                />
+
+                <f:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    labelSpanXL="4"
+                    labelSpanL="4"
+                    labelSpanM="12"
+                    emptySpanXL="0"
+                    emptySpanL="0"
+                    emptySpanM="0"
+                >
+                    <Label text="{i18n>employeeId}" />
+                    <Input
+                        value="{employeeModel>/selectedEmployee/employeeId}"
+                        editable="false"
+                    />
+
+                    <Label text="{i18n>companyEmail}" />
+                    <Input
+                        value="{employeeModel>/selectedEmployee/companyEmail}"
+                        type="Email"
+                    />
+
+                    <Label text="{i18n>temporaryPassword}" />
+                    <!-- <Input
+                        value="{employeeModel>/selectedEmployee/password}"
+                        type="Password"
+                    /> -->
+                    <Input
+                        value="{employeeModel>/selectedEmployee/password}"
+                        type="Text"
+                    />
+
+                    <Label text="{i18n>laptop}" />
+
+                    <Select
+                        selectedKey="{employeeModel>/selectedEmployee/laptop}"
+                        items="{masterModel>/laptops}"
+                        forceSelection="false"
+                    >
+                        <core:Item
+                            key="{masterModel>id}"
+                            text="{masterModel>name}"
+                        />
+                    </Select>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+
+        <buttons>
+            <Button
+                text="{i18n>saveandAssign}"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press="onSaveITSetup"
+            />
+
+            <Button
+                text="{i18n>sendToManager}"
+                icon="sap-icon://forward"
+                type="Accept"
+                enabled="{=
+                    ${employeeModel>/selectedEmployee/laptop} !== '' &amp;&amp;
+                    ${employeeModel>/selectedEmployee/companyEmail} !== '' &amp;&amp;
+                    ${employeeModel>/selectedEmployee/password} !== ''
+                }"
+                press="onSendToManager"
+            />
+
+            <!-- <Button
+                text="{i18n>sendToManager}"
+                icon="sap-icon://forward"
+                type="Accept"
+                enabled="{employeeModel>/selectedEmployee/itSetupSaved}"
+                press="onSendToManager"
+            /> -->
+
+            <Button
+                text="{i18n>close}"
+                icon="sap-icon://decline"
+                press="onCloseITDialog"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,188 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.manager.pages.AssignTask"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+
+    <Page
+        showHeader="false">
+
+
+        <content>
+
+
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin">
+
+
+                <headerToolbar>
+
+
+                    <OverflowToolbar>
+
+
+                        <Title
+                            text="{i18n>assignTask}"
+                            level="H3" />
+
+
+                    </OverflowToolbar>
+
+
+                </headerToolbar>
+
+
+
+                <content>
+
+
+                    <f:SimpleForm
+
+                        editable="true"
+
+                        layout="ResponsiveGridLayout"
+
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1">
+
+
+                        <!-- Employee -->
+
+
+                        <Label
+                            text="{i18n>employeeName}" />
+
+
+                        <Select
+                            id="employeeSelect"
+                            selectedKey="{taskModel>/newTask/employeeId}"
+                            change="onEmployeeChange"
+                            items="{employeeModel>/employees}">
+
+                            <items>
+                            <core:Item
+                                key="{employeeModel>employeeId}"
+                                text="{employeeModel>employeeName}" />
+                            </items>
+                            </Select>
+
+
+
+                        <Label
+                            text="{i18n>projectName}" />
+
+
+                        <Input
+                            value="{taskModel>/newTask/projectName}"
+                            placeholder="{i18n>enterProjectName}" />
+
+
+
+                        <Label
+                            text="{i18n>taskName}" />
+
+
+                        <Input
+                            value="{taskModel>/newTask/taskName}"
+                            placeholder="{i18n>enterTaskName}" />
+
+
+
+                        <Label
+                            text="{i18n>description}" />
+
+
+                        <TextArea
+                            rows="4"
+                            value="{taskModel>/newTask/description}"
+                            placeholder="{i18n>enterDescription}" />
+
+
+
+                        <Label
+                            text="{i18n>priority}" />
+
+
+                        <Select
+                            selectedKey="{taskModel>/newTask/priority}">
+
+
+                            <items>
+
+
+                                <core:Item
+                                    key="High"
+                                    text="High" />
+
+
+                                <core:Item
+                                    key="Medium"
+                                    text="Medium" />
+
+
+                                <core:Item
+                                    key="Low"
+                                    text="Low" />
+
+
+                            </items>
+
+
+                        </Select>
+
+
+
+                        <Label
+                            text="{i18n>startDate}" />
+                        <DatePicker
+                            value="{taskModel>/newTask/startDate}" />
+
+                        <Label
+                            text="{i18n>endDate}" />
+
+                        <DatePicker
+                            value="{taskModel>/newTask/endDate}" />
+
+                    </f:SimpleForm>
+
+
+                </content>
+
+
+
+                <footer>
+
+
+                    <Toolbar>
+
+
+                        <ToolbarSpacer />
+
+
+                        <Button
+                            text="{i18n>assignTask}"
+                            type="Accept"
+                            icon="sap-icon://task"
+                            press="onAssignTask" />
+
+
+                    </Toolbar>
+
+
+                </footer>
+
+
+            </Panel>
+
+
+        </content>
+
+
+    </Page>
+
+
+</mvc:View>

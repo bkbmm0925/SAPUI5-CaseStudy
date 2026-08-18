@@ -1,0 +1,214 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog
+        id="editEmployeeDialog"
+        title="{i18n>editEmployee}"
+        contentWidth="50rem"
+        contentHeight="38rem"
+        draggable="true"
+        resizable="true">
+
+        <content>
+
+            <ScrollContainer
+                height="100%"
+                vertical="true"
+                horizontal="false">
+
+                <VBox class="sapUiMediumMargin">
+
+                    <!-- =============================================== -->
+                    <!-- Personal Information -->
+                    <!-- =============================================== -->
+
+                    <Panel
+                        headerText="{i18n>personalInformation}"
+                        class="sapUiSmallMarginBottom">
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4">
+
+                            <Label text="Temporary ID" />
+                            <Text text="{employeeModel>/selectedEmployee/requestId}" />
+
+                            <Label text="{i18n>employeeName}" />
+                            <Input
+                                value="{employeeModel>/selectedEmployee/employeeName}" />
+
+                            <Label text="{i18n>personalEmail}" />
+                            <Input
+                                type="Email"
+                                value="{employeeModel>/selectedEmployee/personalEmail}" />
+
+                            <Label text="{i18n>phoneNumber}" />
+                            <Input
+                                value="{employeeModel>/selectedEmployee/phone}" />
+
+                            <Label text="{i18n>aadhaarNumber}" />
+                            <Input
+                                value="{employeeModel>/selectedEmployee/aadhaar}" />
+
+                            <Label text="{i18n>gender}" />
+                            <Select
+                                items="{masterModel>/genders}"
+                                selectedKey="{employeeModel>/selectedEmployee/gender}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>dateOfBirth}" />
+                            <DatePicker
+                                value="{employeeModel>/selectedEmployee/dob}" />
+
+                            <Label text="{i18n>state}" />
+                            <Select
+                                items="{masterModel>/states}"
+                                selectedKey="{employeeModel>/selectedEmployee/state}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>district}" />
+                            <Select
+                                items="{masterModel>/districts}"
+                                selectedKey="{employeeModel>/selectedEmployee/district}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>address}" />
+                            <TextArea
+                                rows="3"
+                                value="{employeeModel>/selectedEmployee/address}" />
+
+                        </f:SimpleForm>
+
+                    </Panel>
+
+                    <!-- =============================================== -->
+                    <!-- Job Information -->
+                    <!-- =============================================== -->
+
+                    <Panel
+                        headerText="{i18n>jobInformation}">
+
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4">
+
+                            <Label text="{i18n>department}" />
+                            <Select
+                                items="{masterModel>/departments}"
+                                selectedKey="{employeeModel>/selectedEmployee/department}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>designation}" />
+                            <Select
+                                items="{masterModel>/designations}"
+                                selectedKey="{employeeModel>/selectedEmployee/designation}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>reportingManager}" />
+                            <Select
+                                items="{masterModel>/managers}"
+                                selectedKey="{employeeModel>/selectedEmployee/managerId}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>employeeId}"
+                                        text="{masterModel>employeeName}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>joiningDate}" />
+                            <DatePicker
+                                value="{employeeModel>/selectedEmployee/joiningDate}" />
+
+                            <Label text="{i18n>employmentType}" />
+                            <Select
+                                items="{masterModel>/employmentTypes}"
+                                selectedKey="{employeeModel>/selectedEmployee/employmentType}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                            <Label text="{i18n>workMode}" />
+                            <Select
+                                items="{masterModel>/workModes}"
+                                selectedKey="{employeeModel>/selectedEmployee/workMode}">
+                                <items>
+                                    <core:Item
+                                        key="{masterModel>id}"
+                                        text="{masterModel>name}" />
+                                </items>
+                            </Select>
+
+                        </f:SimpleForm>
+
+                    </Panel>
+
+                </VBox>
+
+            </ScrollContainer>
+
+        </content>
+
+        <beginButton>
+
+            <Button
+                text="{i18n>closeDialog}"
+                icon="sap-icon://decline"
+                press="onCloseDialog" />
+
+        </beginButton>
+
+        <endButton>
+
+            <Button
+                text="{i18n>save}"
+                icon="sap-icon://save"
+                type="Emphasized"
+                press="onSaveEmployee" />
+
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

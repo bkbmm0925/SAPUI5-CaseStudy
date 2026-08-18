@@ -1,0 +1,119 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.manager.pages.TaskUpdates"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page showHeader="false">
+        <content>
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title
+                            text="{i18n>taskUpdates}"
+                            level="H3"
+                        />
+
+                        <ToolbarSpacer />
+
+                        <SearchField
+                            width="18rem"
+                            placeholder="{i18n>searchTask}"
+                            liveChange="onSearchTask"
+                        />
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            tooltip="{i18n>refresh}"
+                            press="onRefresh"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <content>
+                    <Table
+                        id="taskUpdateTable"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        items="{taskModel>/tasks}"
+                    >
+                        <columns>
+                            <Column>
+                                <Text text="{i18n>employeeId}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>projectName}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>taskName}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>progress}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>status}" />
+                            </Column>
+
+                            <Column>
+                                <Text text="{i18n>employeeRemark}" />
+                            </Column>
+
+                            <Column hAlign="Center">
+                                <Text text="{i18n>reviewTask}" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{taskModel>employeeId}" />
+
+                                    <Text text="{taskModel>projectName}" />
+
+                                    <Text text="{taskModel>taskName}" />
+
+                                    <ProgressIndicator
+                                        percentValue="{taskModel>progress}"
+                                        displayValue="{taskModel>progress}%"
+                                    />
+
+                                    <ObjectStatus
+                                        text="{taskModel>status}"
+                                        state="{
+                                            path:'taskModel>status',
+                                            formatter:'.formatter.statusState'
+                                        }"
+                                    />
+
+                                    <Text text="{taskModel>employeeRemark}" />
+
+                                    <!-- <Button
+                                        icon="sap-icon://display"
+                                        type="Transparent"
+                                        tooltip="{i18n>review}"
+                                        enabled="{= ${taskModel>status} === 'Pending Manager Review' }"
+                                        press="onReviewTask"
+                                    /> -->
+
+                                    <Button
+                                        text="{i18n>review}"
+                                        icon="sap-icon://inspection"
+                                        type="Emphasized"
+                                        enabled="{= ${taskModel>status} === 'Pending Manager Review' }"
+                                        press="onReviewTask"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

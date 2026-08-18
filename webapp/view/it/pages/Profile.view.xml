@@ -1,0 +1,97 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.it.pages.Profile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page
+        showHeader="false">
+
+        <content>
+
+            <Panel
+                width="100%"
+                class="sapUiResponsiveMargin">
+
+                <headerToolbar>
+
+                    <OverflowToolbar>
+
+                        <Title
+                            text="{i18n>profile}"
+                            level="H3" />
+
+                    </OverflowToolbar>
+
+                </headerToolbar>
+
+
+                <content>
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0">
+
+                        <Label
+                            text="{i18n>employeeId}" />
+
+                        <Text
+                            text="{loginModel>/currentUser/employeeId}" />
+
+
+                        <Label
+                            text="{i18n>employeeName}" />
+
+                        <Text
+                            text="{loginModel>/currentUser/employeeName}" />
+
+
+                        <Label
+                            text="{i18n>department}" />
+
+                        <Text
+                            text="{loginModel>/currentUser/department}" />
+
+
+                        <Label
+                            text="{i18n>designation}" />
+
+                        <Text
+                            text="{loginModel>/currentUser/designation}" />
+
+
+                        <Label
+                            text="{i18n>companyEmail}" />
+
+                        <Text
+                            text="{loginModel>/currentUser/companyEmail}" />
+
+
+                    </f:SimpleForm>
+
+
+                </content>
+
+
+            </Panel>
+
+
+        </content>
+
+
+    </Page>
+
+
+</mvc:View>

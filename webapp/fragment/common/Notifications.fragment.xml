@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Popover
+        id="notificationPopover"
+        title="{i18n>notifications}"
+        placement="Bottom"
+    >
+        <List items="{notificationModel>/notifications}">
+            <items>
+                <StandardListItem
+                    title="{notificationModel>message}"
+                    description="{notificationModel>type}"
+                    info="{notificationModel>createdOn}"
+                    infoState="Information"
+                    icon="sap-icon://notification"
+                    type="Inactive"
+                />
+            </items>
+        </List>
+    </Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,344 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.hr.pages.CreateEmployee"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <ScrollContainer
+        width="100%"
+        height="100%"
+        vertical="true"
+    >
+        <VBox class="sapUiMediumMargin">
+            <!-- ===================================================== -->
+            <!-- Personal Information -->
+            <!-- ===================================================== -->
+
+            <Panel
+                headerText="{i18n>newEmployee}"
+                expandable="true"
+                expanded="true"
+            >
+                <content>
+                    <f:Form editable="true">
+                        <f:layout>
+                            <f:ResponsiveGridLayout
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="2"
+                                labelSpanXL="3"
+                                labelSpanL="3"
+                                labelSpanM="3"
+                            />
+                        </f:layout>
+
+                        <f:formContainers>
+                            <f:FormContainer title="{i18n>personalInformation}">
+                                <f:formElements>
+                                    <f:FormElement label="{i18n>employeeName}">
+                                        <f:fields>
+                                            <Input
+                                                id="inpEmployeeName"
+                                                value="{employeeModel>/newEmployee/employeeName}"
+                                                placeholder="{i18n>enterEmployeeName}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>personalEmail}">
+                                        <f:fields>
+                                            <Input
+                                                id="inpPersonalEmail"
+                                                type="Email"
+                                                value="{employeeModel>/newEmployee/personalEmail}"
+                                                placeholder="{i18n>enterPersonalEmail}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>phoneNumber}">
+                                        <f:fields>
+                                            <Input
+                                                id="inpPhone"
+                                                maxLength="10"
+                                                value="{employeeModel>/newEmployee/phone}"
+                                                placeholder="{i18n>enterPhoneNumber}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>aadhaarNumber}">
+                                        <f:fields>
+                                            <Input
+                                                id="inpAadhaar"
+                                                maxLength="12"
+                                                value="{employeeModel>/newEmployee/aadhaar}"
+                                                placeholder="{i18n>enterAadhaarNumber}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>gender}">
+                                        <f:fields>
+                                            <Select
+                                                id="selGender"
+                                                items="{masterModel>/genders}"
+                                                selectedKey="{employeeModel>/newEmployee/gender}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectGender}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>dateOfBirth}">
+                                        <f:fields>
+                                            <DatePicker
+                                                id="dpDOB"
+                                                value="{employeeModel>/newEmployee/dob}"
+                                                placeholder="{i18n>selectDateOfBirth}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>state}">
+                                        <f:fields>
+                                            <Select
+                                                id="selState"
+                                                selectedKey="{employeeModel>/newEmployee/state}"
+                                                items="{masterModel>/states}"
+                                                change="onStateChange"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectState}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>district}">
+                                        <f:fields>
+                                            <Select
+                                                id="selDistrict"
+                                                selectedKey="{employeeModel>/newEmployee/district}"
+                                                items="{masterModel>/districts}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectDistrict}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <f:FormElement label="{i18n>address}">
+                                        <f:fields>
+                                            <TextArea
+                                                rows="3"
+                                                value="{employeeModel>/newEmployee/address}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+                                </f:formElements>
+                            </f:FormContainer>
+
+                            <!-- +++++++++++++++++++++++ -->
+                            <!-- Job Information -->
+                            <!-- +++++++++++++++++++++++ -->
+
+                            <f:FormContainer title="{i18n>jobInformation}">
+                                <f:formElements>
+                                    <!-- Department -->
+
+                                    <f:FormElement label="{i18n>department}">
+                                        <f:fields>
+                                            <Select
+                                                id="selDepartment"
+                                                selectedKey="{employeeModel>/newEmployee/department}"
+                                                items="{masterModel>/departments}"
+                                                change="onDepartmentChange"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectDepartment}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <!-- Designation -->
+
+                                    <f:FormElement label="{i18n>designation}">
+                                        <f:fields>
+                                            <Select
+                                                id="selDesignation"
+                                                selectedKey="{employeeModel>/newEmployee/designation}"
+                                                items="{masterModel>/designations}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectDesignation}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <!-- Reporting Manager -->
+
+                                    <f:FormElement
+                                        label="{i18n>reportingManager}"
+                                    >
+                                        <f:fields>
+                                            <Select
+                                                id="selManager"
+                                                selectedKey="{employeeModel>/newEmployee/managerId}"
+                                                items="{masterModel>/managers}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectManager}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>employeeId}"
+                                                        text="{masterModel>employeeName}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <!-- Joining Date -->
+
+                                    <f:FormElement label="{i18n>joiningDate}">
+                                        <f:fields>
+                                            <DatePicker
+                                                id="dpJoiningDate"
+                                                value="{employeeModel>/newEmployee/joiningDate}"
+                                            />
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <!-- Employment Type -->
+
+                                    <f:FormElement
+                                        label="{i18n>employmentType}"
+                                    >
+                                        <f:fields>
+                                            <Select
+                                                id="selEmploymentType"
+                                                selectedKey="{employeeModel>/newEmployee/employmentType}"
+                                                items="{masterModel>/employmentTypes}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectEmploymentType}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+
+                                    <!-- Work Mode -->
+
+                                    <f:FormElement label="{i18n>workMode}">
+                                        <f:fields>
+                                            <Select
+                                                id="selWorkMode"
+                                                selectedKey="{employeeModel>/newEmployee/workMode}"
+                                                items="{masterModel>/workModes}"
+                                                forceSelection="false"
+                                            >
+                                                <core:Item
+                                                    key=""
+                                                    text="{i18n>selectWorkMode}"
+                                                />
+
+                                                <items>
+                                                    <core:Item
+                                                        key="{masterModel>id}"
+                                                        text="{masterModel>name}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                        </f:fields>
+                                    </f:FormElement>
+                                </f:formElements>
+                            </f:FormContainer>
+                        </f:formContainers>
+                    </f:Form>
+                </content>
+            </Panel>
+
+            <!-- ===================================================== -->
+            <!-- Add Employee -->
+            <!-- ===================================================== -->
+
+            <HBox
+                justifyContent="End"
+                class="sapUiMediumMarginTop sapUiMediumMarginBottom"
+            >
+                <Button
+                    text="{i18n>addEmployee}"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    class="sapUiTinyMarginBegin"
+                    press="onAddEmployee"
+                />
+            </HBox>
+        </VBox>
+    </ScrollContainer>
+</mvc:View>

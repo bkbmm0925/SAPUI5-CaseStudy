@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="com.cs.employee.csnew.controller.it.ITWorkspace"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="itWorkspacePage"
+        showHeader="true"
+        enableScrolling="false"
+    >
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title
+                        text="{i18n>itWorkspace}"
+                        level="H3"
+                    />
+                </contentLeft>
+
+                <contentRight>
+                    <Button
+                        icon="sap-icon://lightbulb"
+                        type="Transparent"
+                        tooltip="{i18n>toggleTheme}"
+                        press="onToggleTheme"
+                    />
+
+                    <Button
+                        icon="sap-icon://log"
+                        type="Transparent"
+                        tooltip="{i18n>logout}"
+                        press="onLogout"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <SplitApp
+                id="itSplitApp"
+                initialMaster="itMasterPage"
+                initialDetail="itProfilePage"
+            >
+                <!-- MASTER -->
+
+                <masterPages>
+                    <Page
+                        id="itMasterPage"
+                        showHeader="false"
+                    >
+                        <List
+                            id="itMenuList"
+                            mode="SingleSelectMaster"
+                            itemPress="onMenuPress"
+                        >
+                            <items>
+                                <StandardListItem
+                                    title="{i18n>profile}"
+                                    icon="sap-icon://employee"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="itProfilePage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+
+                                <StandardListItem
+                                    title="{i18n>onboard}"
+                                    icon="sap-icon://laptop"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="itOnboardPage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+
+                                <StandardListItem
+                                    title="{i18n>progress}"
+                                    icon="sap-icon://activity-items"
+                                    type="Active"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="page"
+                                            value="itProgressPage"
+                                        />
+                                    </customData>
+                                </StandardListItem>
+                            </items>
+                        </List>
+                    </Page>
+                </masterPages>
+
+                <!-- DETAIL -->
+
+                <detailPages>
+                    <mvc:XMLView
+                        id="itProfilePage"
+                        viewName="com.cs.employee.csnew.view.it.pages.Profile"
+                    />
+
+                    <mvc:XMLView
+                        id="itOnboardPage"
+                        viewName="com.cs.employee.csnew.view.it.pages.EmployeeOnboarding"
+                    />
+
+                    <mvc:XMLView
+                        id="itProgressPage"
+                        viewName="com.cs.employee.csnew.view.it.pages.Progress"
+                    />
+                </detailPages>
+            </SplitApp>
+        </content>
+    </Page>
+</mvc:View>

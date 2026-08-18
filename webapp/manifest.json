@@ -1,0 +1,184 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "com.cs.employee.csnew",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.28.0",
+      "toolsId": "0ff10a11-1772-44b2-8552-ed7c89cea743"
+    }
+  },
+
+
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.149.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.f": {}
+      }
+    },
+
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+
+    "models": {
+
+        "i18n": {
+            "type": "sap.ui.model.resource.ResourceModel",
+            "settings": {
+                "bundleName": "com.cs.employee.csnew.i18n.i18n"
+            }
+        },
+
+        "loginModel": {
+            "type": "sap.ui.model.json.JSONModel",
+            "uri": "model/loginModel.json"
+        },
+
+        "employeeModel": {
+            "type": "sap.ui.model.json.JSONModel",
+            "uri": "model/employeeModel.json"
+        },
+
+        "taskModel": {
+            "type": "sap.ui.model.json.JSONModel",
+            "uri": "model/taskModel.json"
+        },
+
+        "masterModel": {
+            "type": "sap.ui.model.json.JSONModel",
+            "uri": "model/masterModel.json"
+        },
+
+        "notificationModel": {
+            "type": "sap.ui.model.json.JSONModel",
+            "uri": "model/notificationModel.json"
+        }
+
+    },
+
+
+
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+
+
+   "routing": {
+  "config": {
+    "routerClass": "sap.m.routing.Router",
+    "controlAggregation": "pages",
+    "controlId": "app",
+    "transition": "slide",
+    "type": "View",
+    "viewType": "XML",
+    "path": "com.cs.employee.csnew.view",
+    "viewPath": "com.cs.employee.csnew.view",
+    "async": true
+  },
+
+  "routes": [
+    {
+      "name": "RouteLogin",
+      "pattern": "",
+      "target": "TargetLogin"
+    },
+    {
+      "name": "RouteHRWorkspace",
+      "pattern": "hr",
+      "target": "TargetHRWorkspace"
+    },
+    {
+      "name": "RouteITWorkspace",
+      "pattern": "it",
+      "target": "TargetITWorkspace"
+    },
+    {
+      "name": "RouteManagerWorkspace",
+      "pattern": "manager",
+      "target": "TargetManagerWorkspace"
+    },
+    {
+      "name": "RouteEmployeeWorkspace",
+      "pattern": "employee",
+      "target": "TargetEmployeeWorkspace"
+    }
+  ],
+
+  "targets": {
+    "TargetLogin": {
+      "id": "Login",
+      "name": "auth.Login"
+    },
+
+    "TargetHRWorkspace": {
+      "id": "HRWorkspace",
+      "name": "hr.HRWorkspace"
+    },
+
+    "TargetITWorkspace": {
+      "id": "ITWorkspace",
+      "name": "it.ITWorkspace"
+    },
+
+    "TargetManagerWorkspace": {
+      "id": "ManagerWorkspace",
+      "name": "manager.ManagerWorkspace"
+    },
+
+    "TargetEmployeeWorkspace": {
+      "id": "EmployeeWorkspace",
+      "name": "employee.EmployeeWorkspace"
+    }
+  }
+},
+
+      "rootView": {
+        "viewName": "com.cs.employee.csnew.view.App",
+        "type": "XML",
+        "id": "App",
+        "async": true
+      }
+    }
+  }
+  

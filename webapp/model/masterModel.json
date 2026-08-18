@@ -1,0 +1,263 @@
+{
+  "states": [
+    {
+      "id": "AS",
+      "name": "Assam"
+    },
+    {
+      "id": "DL",
+      "name": "Delhi"
+    },
+    {
+      "id": "KA",
+      "name": "Karnataka"
+    },
+    {
+      "id": "WB",
+      "name": "West Bengal"
+    }
+  ],
+
+
+  "districts": [
+    {
+      "stateId": "AS",
+      "id": "JOR",
+      "name": "Jorhat"
+    },
+    {
+      "stateId": "AS",
+      "id": "SIV",
+      "name": "Sivasagar"
+    },
+    {
+      "stateId": "AS",
+      "id": "DHM",
+      "name": "Dhemaji"
+    },
+    {
+      "stateId": "AS",
+      "id": "GHY",
+      "name": "Guwahati"
+    },
+    {
+      "stateId": "DL",
+      "id": "ND",
+      "name": "New Delhi"
+    },
+    {
+      "stateId": "DL",
+      "id": "SWD",
+      "name": "South West Delhi"
+    },
+    {
+      "stateId": "DL",
+      "id": "NWD",
+      "name": "North West Delhi"
+    },
+    {
+      "stateId": "KA",
+      "id": "BLR",
+      "name": "Bengaluru Urban"
+    },
+    {
+      "stateId": "KA",
+      "id": "MYS",
+      "name": "Mysuru"
+    },
+    {
+      "stateId": "KA",
+      "id": "HBL",
+      "name": "Hubballi"
+    },
+    {
+      "stateId": "WB",
+      "id": "KOL",
+      "name": "Kolkata"
+    },
+    {
+      "stateId": "WB",
+      "id": "HWH",
+      "name": "Howrah"
+    },
+    {
+      "stateId": "WB",
+      "id": "SLG",
+      "name": "Siliguri"
+    }
+  ],
+
+
+  "genders": [
+    {
+      "id": "Male",
+      "name": "Male"
+    },
+    {
+      "id": "Female",
+      "name": "Female"
+    },
+    {
+      "id": "Other",
+      "name": "Other"
+    }
+  ],
+
+
+  "departments": [
+    {
+      "id": "SAP",
+      "name": "SAP"
+    },
+    {
+      "id": "DEV",
+      "name": "Development"
+    },
+    {
+      "id": "QA",
+      "name": "Quality Assurance"
+    },
+    {
+      "id": "HR",
+      "name": "Human Resources"
+    }
+  ],
+
+
+  "designations": [
+    {
+      "departmentId": "SAP",
+      "id": "ASC",
+      "name": "Associate Consultant"
+    },
+    {
+      "departmentId": "SAP",
+      "id": "CON",
+      "name": "Consultant"
+    },
+    {
+      "departmentId": "SAP",
+      "id": "SCON",
+      "name": "Senior Consultant"
+    },
+    {
+      "departmentId": "DEV",
+      "id": "TD",
+      "name": "Trainee Developer"
+    },
+    {
+      "departmentId": "DEV",
+      "id": "SE",
+      "name": "Software Engineer"
+    },
+    {
+      "departmentId": "DEV",
+      "id": "SSE",
+      "name": "Senior Software Engineer"
+    },
+    {
+      "departmentId": "QA",
+      "id": "QAE",
+      "name": "QA Engineer"
+    },
+    {
+      "departmentId": "QA",
+      "id": "SQA",
+      "name": "Senior QA Engineer"
+    },
+    {
+      "departmentId": "HR",
+      "id": "HRE",
+      "name": "HR Executive"
+    },
+    {
+      "departmentId": "HR",
+      "id": "HRM",
+      "name": "HR Manager"
+    }
+  ],
+
+
+  "employmentTypes": [
+    {
+      "id": "Permanent",
+      "name": "Permanent"
+    },
+    {
+      "id": "Contract",
+      "name": "Contract"
+    },
+    {
+      "id": "Intern",
+      "name": "Intern"
+    }
+  ],
+
+
+  "workModes": [
+    {
+      "id": "Office",
+      "name": "Work From Office"
+    },
+    {
+      "id": "Hybrid",
+      "name": "Hybrid"
+    },
+    {
+      "id": "WFH",
+      "name": "Work From Home"
+    }
+  ],
+
+
+  "managers": [
+    {
+      "employeeId": "MGR001",
+      "employeeName": "Chiranjib Biswas"
+    },
+    {
+      "employeeId": "MGR002",
+      "employeeName": "Jibin Joy"
+    }
+  ],
+
+
+  "laptops": [
+    {
+      "id": "",
+      "name": "Select Laptop"
+    },
+    {
+      "id": "DELL-INSP",
+      "name": "Dell Inspiron"
+    },
+    {
+      "id": "HP-EB",
+      "name": "HP EliteBook"
+    },
+    {
+      "id": "LENOVO-TP",
+      "name": "Lenovo ThinkPad"
+    },
+    {
+      "id": "MAC",
+      "name": "MacBook Air M5"
+    }
+  ],
+ 
+  
+  "priorities": [
+    {
+      "id": "Low",
+      "name": "Low"
+    },
+    {
+      "id": "Medium",
+      "name": "Medium"
+    },
+    {
+      "id": "High",
+      "name": "High"
+    }
+  ]
+}

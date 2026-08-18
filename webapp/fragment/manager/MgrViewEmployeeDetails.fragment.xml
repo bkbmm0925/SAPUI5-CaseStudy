@@ -1,0 +1,146 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="mgrViewEmployeeDialog"
+        title="Manager - Employee Details"
+        contentWidth="50rem"
+        draggable="true"
+        resizable="true"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- =============================================== -->
+                <!-- Employee Information -->
+                <!-- =============================================== -->
+
+                <Panel
+                    headerText="Employee Information"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>employeeId}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/employeeId}"
+                        />
+
+                        <Label text="{i18n>employeeName}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/employeeName}"
+                        />
+
+                        <Label text="{i18n>personalEmail}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/personalEmail}"
+                        />
+
+                        <Label text="{i18n>aadhaar}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/aadhaar}"
+                        />
+
+                        <Label text="{i18n>address}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/address}"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- =============================================== -->
+                <!-- HR Information -->
+                <!-- =============================================== -->
+
+                <Panel
+                    headerText="HR Information"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>department}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/department}"
+                        />
+
+                        <Label text="{i18n>designation}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/designation}"
+                        />
+
+                        <Label text="{i18n>manager}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/managerName}"
+                        />
+
+                        <Label text="{i18n>joiningDate}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/joiningDate}"
+                        />
+
+                        <Label text="{i18n>employeeType}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/employmentType}"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- =============================================== -->
+                <!-- IT Information -->
+                <!-- =============================================== -->
+
+                <Panel headerText="IT Information">
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="2"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                    >
+                        <Label text="{i18n>companyEmail}" />
+                        <Text
+                            text="{employeeModel>/selectedEmployee/companyEmail}"
+                        />
+
+                        <Label text="{i18n>laptop}" />
+                        <Text text="{employeeModel>/selectedEmployee/laptop}" />
+
+                        <Label text="{i18n>assetStatus}" />
+                        <ObjectStatus
+                            text="{employeeModel>/selectedEmployee/assetStatus}"
+                            state="Success"
+                        />
+                    </f:SimpleForm>
+                </Panel>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="{i18n>close}"
+                icon="sap-icon://decline"
+                press="onCloseMGRViewEmployeeDialog"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>
